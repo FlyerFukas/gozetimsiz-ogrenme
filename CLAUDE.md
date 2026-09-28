@@ -73,4 +73,4 @@ git config user.name "FlyerFukas"
 git config user.email "250136320+FlyerFukas@users.noreply.github.com"
 ```
 
-`https://www.linkedin.com/in/furkanakduman/` ile commit atma.
+Kişisel e-posta adresiyle commit atma.
