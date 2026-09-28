@@ -4,12 +4,14 @@
 pip install -e ".[ornek]"
 python ornekler/01-musteri-segmentasyonu.py
 python ornekler/02-ders-hesaplari.py
+python ornekler/03-readme-gorseli.py
 ```
 
 | Betik | Ne gösteriyor |
 |---|---|
 | **01-musteri-segmentasyonu.py** | Sentetik müşteri verisinde uçtan uca akış: Yeo-Johnson, PCA, k seçimi (dirsek, silhouette, gap, kararlılık), K-Means, Isolation Forest |
 | **02-ders-hesaplari.py** | Ders notlarındaki örnekleri yeniden hesaplar; tutmayanları işaretler |
+| **03-readme-gorseli.py** | İç içe halkalarda DBSCAN ve K-Means'i karşılaştırıp `docs/ic-metrikler-yaniltir.png` görselini üretir |
 
 ## 01: ölçülen ders
 

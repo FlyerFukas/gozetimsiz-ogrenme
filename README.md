@@ -1,6 +1,22 @@
 # gozetimsiz-ogrenme
 
-**Gözetimsiz öğrenme için Türkçe referans: kümeleme, PCA, güç dönüşümleri, anomali tespiti ve kümeleme metrikleri. Sıfırdan yazılmış, scikit-learn ve SciPy'ye karşı doğrulanmış, 275 testle korunan.**
+**Cevap anahtarı olmayan veride (müşteri segmenti, olağandışı kayıt) bulunan yapının gerçek olup olmadığını ölçmek için Türkçe referans kütüphanesi: kümeleme, PCA, güç dönüşümleri, anomali tespiti ve kümeleme metrikleri. Sıfırdan yazıldı, scikit-learn ve SciPy'ye karşı doğrulandı, 275 testle korunuyor.**
+
+![İç içe halkalarda DBSCAN ve K-Means](docs/ic-metrikler-yaniltir.png)
+
+**Sonuç:** iç içe halkalarda DBSCAN gerçek kümeleri kusursuz buluyor (ARI 1.000),
+K-Means bulamıyor (ARI -0.002). Silhouette ise K-Means'e iki kat puan veriyor
+(0.327'ye 0.158). İç metrikle algoritma seçen, yanlış olanı seçer.
+
+```bash
+python ornekler/01-musteri-segmentasyonu.py   # anomaliler ayıklanmadan k seçimi yanılıyor: 3/5/5, ayıklanınca 4/4/4
+pytest                                        # 275 passed
+```
+
+> Source-available: free for noncommercial use (PolyForm Noncommercial 1.0.0);
+> commercial use requires a licence, see [COMMERCIAL.md](COMMERCIAL.md).
+
+---
 
 Kardeş depo: [gozetimli-ogrenme](https://github.com/FlyerFukas/gozetimli-ogrenme) (metrikler, çapraz doğrulama, ağaç/boosting).
 
