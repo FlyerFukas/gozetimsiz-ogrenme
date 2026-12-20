@@ -65,12 +65,3 @@ pytest -m uyum       # sklearn / SciPy uyumu
 çalışılarak yazıldı. **PDF'ler depoya asla eklenmez** (`.gitignore`'da `*.pdf`).
 Notlarda bulunan 10 tutarsızlık `dokuman/KAYNAK-NOTLARI.md` ve
 `gozetimsiz.veri.ders_verileri.KAYNAK_NOTLARI` içinde.
-
-## Git
-
-```bash
-git config user.name "FlyerFukas"
-git config user.email "250136320+FlyerFukas@users.noreply.github.com"
-```
-
-Kişisel e-posta adresiyle commit atma.

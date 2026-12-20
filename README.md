@@ -1,12 +1,12 @@
 # gozetimsiz-ogrenme
 
-**Cevap anahtarı olmayan veride (müşteri segmenti, olağandışı kayıt) bulunan yapının gerçek olup olmadığını ölçmek için Türkçe referans kütüphanesi: kümeleme, PCA, güç dönüşümleri, anomali tespiti ve kümeleme metrikleri. Sıfırdan yazıldı, scikit-learn ve SciPy'ye karşı doğrulandı, 275 testle korunuyor.**
+**Bulduğun müşteri segmentleri gerçek mi? Etiketsiz veride bunu ölçmek için yazdığım Türkçe Python kütüphanesi: kümeleme, PCA, anomali tespiti ve kümeleme metrikleri. Sonuçları scikit-learn ve SciPy ile karşılaştırılıyor, 275 testi var.** · [English](README.en.md)
 
 ![İç içe halkalarda DBSCAN ve K-Means](docs/ic-metrikler-yaniltir.png)
 
-**Sonuç:** iç içe halkalarda DBSCAN gerçek kümeleri kusursuz buluyor (ARI 1.000),
+**Sonuç:** iç içe halkalarda DBSCAN gerçek kümelerin hepsini buluyor (ARI 1.000),
 K-Means bulamıyor (ARI -0.002). Silhouette ise K-Means'e iki kat puan veriyor
-(0.327'ye 0.158). İç metrikle algoritma seçen, yanlış olanı seçer.
+(0.327'ye 0.158). Bu veride silhouette'e bakarak algoritma seçseydin yanlış olanı alırdın.
 
 ```bash
 python ornekler/01-musteri-segmentasyonu.py   # anomaliler ayıklanmadan k seçimi yanılıyor: 3/5/5, ayıklanınca 4/4/4
@@ -20,8 +20,8 @@ pytest                                        # 275 passed
 
 Kardeş depo: [gozetimli-ogrenme](https://github.com/FlyerFukas/gozetimli-ogrenme) (metrikler, çapraz doğrulama, ağaç/boosting).
 
-Gözetimsiz öğrenmenin zor sorusu şudur: **cevap anahtarı yokken bir modelin iyi
-olduğunu nasıl anlarsın?** Bu depo o soruya odaklanır:
+Elinde doğru cevaplar yokken kümelemenin iyi olduğunu nasıl anlarsın?
+Depodaki her şey bu soruya bağlanıyor:
 
 1. **Algoritmaları çalıştırılabilir kod olarak verir:** K-Means (K-Means++),
    hiyerarşik kümeleme (4 bağlantı yöntemi), DBSCAN, Isolation Forest, PCA,
@@ -32,14 +32,9 @@ olduğunu nasıl anlarsın?** Bu depo o soruya odaklanır:
    üç formül hatası, altı yanlış ya da eksik iddia ve yarım kalan bir metin
    belgelendi.
 
-```bash
-pytest
-# 275 passed
-```
-
 ---
 
-## En önemli bulgu: iç metrikler yanlış algoritmayı seçebilir
+## İç metrikler yanlış algoritmayı seçebilir
 
 | Veri | Algoritma | Gerçeğe göre ARI | Silhouette | Calinski-Harabasz | Davies-Bouldin |
 |---|---|---|---|---|---|
@@ -48,9 +43,9 @@ pytest
 | İki hilal | DBSCAN | **1.000** | 0.331 | 261.7 | 1.160 |
 | İki hilal | K-Means | 0.274 | **0.490** | **588.3** | **0.780** |
 
-Kusursuz kümeleme üç metrikte de kaybediyor, çünkü üçü de kümelerin küresel
-olduğunu varsayıyor. İç metrikler "hangi k?" sorusuna güvenle cevap verir,
-"hangi algoritma?" sorusuna veremez. Ayrıntı:
+Doğru kümeleme üç metrikte de kaybediyor, çünkü üçü de kümelerin küresel
+olduğunu varsayıyor. İç metrikleri aynı algoritmada k seçerken kullan,
+algoritmaları birbiriyle kıyaslarken onlara güvenme. Ayrıntı:
 [dokuman/degerlendirme.md](dokuman/degerlendirme.md).
 
 ---
@@ -140,7 +135,7 @@ Uyum testlerinden örnekler: dört bağlantı yönteminin birleşme yükseklikle
 gürültü kümesi 16 parametre kombinasyonunda sklearn ile birebir; λ MLE
 `scipy.stats.boxcox` ile 1e-4 içinde; PCA özdeğerleri 1e-8 göreli hassasiyette.
 
-**Dürüst bir not:** örtüşen kümelerde bu K-Means ile sklearn, farklı ama neredeyse
+Örtüşen kümelerde bu K-Means ile sklearn, farklı ama neredeyse
 eşit WCSS'li yerel optimumlara inebiliyor (ölçülen fark %0.04). Bu yüzden WCSS
 uyumu her veride, etiket eşitliği yalnızca iyi ayrışmış kümelerde test edilir.
 
