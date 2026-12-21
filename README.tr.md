@@ -1,5 +1,9 @@
 # gozetimsiz-ogrenme
 
+<p align="center">
+  <img src=".github/kapak.gif" alt="K-Means iki halkayı ortadan kesiyor, DBSCAN ikisini de buluyor, yaygın bir puan yine de K-Means diyor" width="100%">
+</p>
+
 **Bulduğun müşteri segmentleri gerçek mi? Etiketsiz veride bunu ölçmek için yazdığım Türkçe Python kütüphanesi: kümeleme, PCA, anomali tespiti ve kümeleme metrikleri. Sonuçları scikit-learn ve SciPy ile karşılaştırılıyor, 275 testi var.** · [English](README.md)
 
 ![İç içe halkalarda DBSCAN ve K-Means](docs/ic-metrikler-yaniltir.png)
