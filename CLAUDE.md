@@ -2,13 +2,13 @@
 
 Bu depo bir **referans kütüphanesi**dir: kümeleme, boyut indirgeme, anomali
 tespiti ve bunların değerlendirilmesi için kullanılır. Kardeş depo
-[gozetimli-ogrenme](https://github.com/FlyerFukas/gozetimli-ogrenme) metrik ve
+[supervised-learning](https://github.com/FlyerFukas/supervised-learning) metrik ve
 çapraz doğrulama tarafını kapsar.
 
 ## Başka bir projede kullanmak
 
 ```bash
-pip install "gozetimsiz-ogrenme @ git+https://github.com/FlyerFukas/gozetimsiz-ogrenme.git"
+pip install "git+https://github.com/FlyerFukas/unsupervised-learning.git"
 # ya da yerel: pip install -e <yerel-klon-yolu>/gozetimsiz-ogrenme
 ```
 

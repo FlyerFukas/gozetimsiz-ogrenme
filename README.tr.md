@@ -1,4 +1,4 @@
-# gozetimsiz-ogrenme
+# Gözetimsiz Öğrenme
 
 <p align="center">
   <img src=".github/kapak.gif" alt="K-Means iki halkayı ortadan kesiyor, DBSCAN ikisini de buluyor, yaygın bir puan yine de K-Means diyor" width="100%">
@@ -22,7 +22,7 @@ pytest                                        # 275 passed
 
 ---
 
-Kardeş depo: [gozetimli-ogrenme](https://github.com/FlyerFukas/gozetimli-ogrenme) (metrikler, çapraz doğrulama, ağaç/boosting).
+Kardeş depo: [supervised-learning](https://github.com/FlyerFukas/supervised-learning) (metrikler, çapraz doğrulama, ağaç/boosting).
 
 Elinde doğru cevaplar yokken kümelemenin iyi olduğunu nasıl anlarsın?
 Depodaki her şey bu soruya bağlanıyor:
@@ -57,8 +57,8 @@ algoritmaları birbiriyle kıyaslarken onlara güvenme. Ayrıntı:
 ## Kurulum
 
 ```bash
-git clone https://github.com/FlyerFukas/gozetimsiz-ogrenme.git
-cd gozetimsiz-ogrenme
+git clone https://github.com/FlyerFukas/unsupervised-learning.git
+cd unsupervised-learning
 python -m venv .venv
 .venv\Scripts\activate          # Windows
 pip install -e ".[test]"
