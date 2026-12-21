@@ -1,7 +1,7 @@
 # gozetimsiz-ogrenme
 
 <p align="center">
-  <img src=".github/kapak.png" alt="Two rings: DBSCAN finds them, K-Means does not, yet the silhouette score prefers K-Means" width="100%">
+  <img src=".github/kapak.gif" alt="K-Means cuts two rings in half, DBSCAN finds both, yet a popular score still prefers K-Means" width="100%">
 </p>
 
 <p align="center"><b>Are the clusters you found real? Clustering, PCA, anomaly detection and evaluation in plain NumPy.</b></p>
